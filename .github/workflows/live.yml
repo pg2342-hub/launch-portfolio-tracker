@@ -1,0 +1,36 @@
+name: live runs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Record live Claude runs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
+          python scripts/record_claude.py
+      - name: Grade and rebuild the demo
+        run: |
+          python -m pytest -q tests
+          golive run golive.yml --agent agent:keywords --out reports/keywords || true
+          golive run golive.yml --agent agent:claude_replay --out reports/claude || true
+          golive run golive_launch.yml --agent launch_tests.agent:keywords --out reports/launch_keywords || true
+          golive run golive_launch.yml --agent launch_tests.agent:claude_replay --out reports/launch_claude || true
+          python scripts/build_demo.py
+          python scripts/demo_chrome.py docs/index.html --repo launch-portfolio-tracker
+      - name: Commit the results
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs reports docs
+          git commit -m "Record live Claude runs, rebuild the demo" || echo "nothing to commit"
+          git push

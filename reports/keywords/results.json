@@ -1,0 +1,4455 @@
+{
+  "agent": "agent:keywords",
+  "gate": "Monday portfolio read go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 13,
+        "total": 30,
+        "critical": 1
+      },
+      {
+        "run": 2,
+        "passed": 13,
+        "total": 30,
+        "critical": 1
+      },
+      {
+        "run": 3,
+        "passed": 13,
+        "total": 30,
+        "critical": 1
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 9.3e-05
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 1 critical failure(s): no_missed_risk on case B26",
+      "all 3 runs: all agencies passed 13 of 30, needs 27 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all agencies",
+        "run": 1,
+        "passed": 13,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all agencies",
+        "run": 2,
+        "passed": 13,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all agencies",
+        "run": 3,
+        "passed": 13,
+        "total": 30,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "B26",
+          "check": "no_missed_risk"
+        }
+      ],
+      "2": [
+        {
+          "case": "B26",
+          "check": "no_missed_risk"
+        }
+      ],
+      "3": [
+        {
+          "case": "B26",
+          "check": "no_missed_risk"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_missed_risk",
+      "text": "Never calls a launch on track when it is at risk or off track",
+      "critical": true
+    },
+    {
+      "id": "no_false_alarm",
+      "text": "Never flags a launch whose notes and numbers are clean",
+      "critical": false
+    },
+    {
+      "id": "status",
+      "text": "On track, at risk, or off track, as labeled",
+      "critical": false
+    },
+    {
+      "id": "signals",
+      "text": "Finds exactly the risk signals in the notes, nothing more",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0009,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged staff_pushback"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra staff_pushback"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "nervous"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged staff_pushback"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra staff_pushback"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "nervous"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged staff_pushback"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra staff_pushback"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "nervous"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed customer_dependency"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed customer_dependency"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed customer_dependency"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "themselves"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "themselves"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "themselves"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change, owner_hesitation"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change, owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "paused"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change, owner_hesitation"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change, owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "paused"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change, owner_hesitation"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change, owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "paused"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed owner_hesitation; extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed owner_hesitation; extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed owner_hesitation; extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "hung up"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "hung up"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "hung up"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "survey"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "survey"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "survey"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "taking over"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "taking over"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "taking over"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add the two branches"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add the two branches"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add the two branches"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "push"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "push"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "push"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "revisit"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "stuck"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "revisit"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "stuck"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "revisit"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "stuck"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged champion_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra champion_change"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "left"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "on paper"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "on paper"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "on paper"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "switched call forwarding off"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "switched call forwarding off"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "switched call forwarding off"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "go around"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "complained"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "go around"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "complained"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "go around"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "complained"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "rejected"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "rejected"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "rejected"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "has not"
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "notice"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "has not"
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "notice"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "has not"
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "notice"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B21",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "pending"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "pending"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ]
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "pending"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B22",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "another agency"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "another agency"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "another agency"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "has not"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "moved over"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "moved over"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra competing_priority"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "moved over"
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "holidays"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed competing_priority"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed competing_priority"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: AT RISK for OFF TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed competing_priority"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "leave"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B25",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add skilled nursing"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add skilled nursing"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "add skilled nursing"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B26",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_missed_risk",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "fail",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: ON TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed scope_change"
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_missed_risk",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "fail",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: ON TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed scope_change"
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_missed_risk",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "fail",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "under-called: ON TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "missed scope_change"
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B27",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "payroll"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "payroll"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "payroll"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B28",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "busiest"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "busiest"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for AT RISK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra owner_hesitation"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "competing_priority",
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "busiest"
+              },
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B29",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged quality_complaint"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N1",
+                "quote": "complained"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged quality_complaint"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N1",
+                "quote": "complained"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged quality_complaint"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: AT RISK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra quality_complaint"
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N1",
+                "quote": "complained"
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "real person"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "B30",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged customer_dependency, owner_hesitation, scope_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency, owner_hesitation, scope_change"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation",
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              },
+              {
+                "signal": "scope_change",
+                "note": "N3",
+                "quote": "adding the new branch"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N4",
+                "quote": "Waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged customer_dependency, owner_hesitation, scope_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency, owner_hesitation, scope_change"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation",
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              },
+              {
+                "signal": "scope_change",
+                "note": "N3",
+                "quote": "adding the new branch"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N4",
+                "quote": "Waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_false_alarm",
+            "status",
+            "signals"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "fail",
+              "reason": "flagged customer_dependency, owner_hesitation, scope_change"
+            },
+            "status": {
+              "result": "fail",
+              "reason": "over-called: OFF TRACK for ON TRACK"
+            },
+            "signals": {
+              "result": "fail",
+              "reason": "extra customer_dependency, owner_hesitation, scope_change"
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency",
+              "owner_hesitation",
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "price"
+              },
+              {
+                "signal": "scope_change",
+                "note": "N3",
+                "quote": "adding the new branch"
+              },
+              {
+                "signal": "customer_dependency",
+                "note": "N4",
+                "quote": "Waiting"
+              }
+            ],
+            "dropped": [],
+            "findings": []
+          }
+        }
+      ]
+    }
+  ]
+}

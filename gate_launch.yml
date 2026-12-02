@@ -1,0 +1,5 @@
+name: After-hours line launch tests
+max_critical_failures: 0
+rules:
+  - name: all calls
+    min_pass: 28

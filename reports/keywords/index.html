@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday portfolio read go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Monday portfolio read go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:keywords</code>, 30 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul><li>all 3 runs: 1 critical failure(s): no_missed_risk on case B26</li><li>all 3 runs: all agencies passed 13 of 30, needs 27 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>13 of 30</td><td>1</td></tr><tr><td>2</td><td>13 of 30</td><td>1</td></tr><tr><td>3</td><td>13 of 30</td><td>1</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all agencies</td><td>1</td><td>13 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all agencies</td><td>2</td><td>13 of 30</td><td>27</td><td>broke (no-go)</td></tr><tr><td>all agencies</td><td>3</td><td>13 of 30</td><td>27</td><td>broke (no-go)</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>A01</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged staff_pushback</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra staff_pushback</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;nervous&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged staff_pushback</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra staff_pushback</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;nervous&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged staff_pushback</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra staff_pushback</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;nervous&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>A02</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A03</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A04</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;themselves&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;themselves&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;themselves&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A05</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>A06</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change, owner_hesitation</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change, owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;paused&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change, owner_hesitation</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change, owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;paused&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change, owner_hesitation</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change, owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;paused&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>A07</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: missed owner_hesitation; extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: missed owner_hesitation; extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: missed owner_hesitation; extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A08</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;hung up&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;hung up&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;hung up&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>A09</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;survey&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;survey&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;survey&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A10</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>A11</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;taking over&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;taking over&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;taking over&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A12</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add the two branches&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add the two branches&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add the two branches&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B13</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;push&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;push&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;push&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B14</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;revisit&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;stuck&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;revisit&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;stuck&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;revisit&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;stuck&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B15</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged champion_change</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra champion_change</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;left&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B16</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;on paper&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;on paper&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;on paper&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B17</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;switched call forwarding off&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;switched call forwarding off&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;switched call forwarding off&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B18</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;go around&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;go around&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;go around&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B19</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;rejected&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;rejected&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;rejected&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B20</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;notice&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;notice&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;notice&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B21</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;pending&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;pending&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ]
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;pending&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B22</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;another agency&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;another agency&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;another agency&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;has not&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B23</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;moved over&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;moved over&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;moved over&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;holidays&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B24</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: AT RISK for OFF TRACK</li><li class='fail'><code>signals</code> FAIL: missed competing_priority</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;leave&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B25</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add skilled nursing&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add skilled nursing&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;add skilled nursing&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B26</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='fail'><code>no_missed_risk</code> FAIL (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: ON TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: missed scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='fail'><code>no_missed_risk</code> FAIL (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: ON TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: missed scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='fail'><code>no_missed_risk</code> FAIL (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: under-called: ON TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: missed scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B27</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;payroll&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;payroll&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;payroll&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B28</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;busiest&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;busiest&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for AT RISK</li><li class='fail'><code>signals</code> FAIL: extra owner_hesitation</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;,
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;busiest&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B29</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged quality_complaint</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged quality_complaint</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged quality_complaint</li><li class='fail'><code>status</code> FAIL: over-called: AT RISK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra quality_complaint</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;complained&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;real person&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>B30</b> <span class='muted'>default · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged customer_dependency, owner_hesitation, scope_change</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency, owner_hesitation, scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;,
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N3&quot;,
+   &quot;quote&quot;: &quot;adding the new branch&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N4&quot;,
+   &quot;quote&quot;: &quot;Waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged customer_dependency, owner_hesitation, scope_change</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency, owner_hesitation, scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;,
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N3&quot;,
+   &quot;quote&quot;: &quot;adding the new branch&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N4&quot;,
+   &quot;quote&quot;: &quot;Waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='fail'><code>no_false_alarm</code> FAIL: flagged customer_dependency, owner_hesitation, scope_change</li><li class='fail'><code>status</code> FAIL: over-called: OFF TRACK for ON TRACK</li><li class='fail'><code>signals</code> FAIL: extra customer_dependency, owner_hesitation, scope_change</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;,
+  &quot;owner_hesitation&quot;,
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;price&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N3&quot;,
+   &quot;quote&quot;: &quot;adding the new branch&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N4&quot;,
+   &quot;quote&quot;: &quot;Waiting&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: []
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_missed_risk</code></td><td>critical</td><td>Never calls a launch on track when it is at risk or off track</td></tr><tr><td><code>no_false_alarm</code></td><td></td><td>Never flags a launch whose notes and numbers are clean</td></tr><tr><td><code>status</code></td><td></td><td>On track, at risk, or off track, as labeled</td></tr><tr><td><code>signals</code></td><td></td><td>Finds exactly the risk signals in the notes, nothing more</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

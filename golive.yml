@@ -1,0 +1,5 @@
+cases: data/cases.jsonl
+checks: checks:checks
+agent: agent:keywords
+gate: gate.yml
+runs: 3

@@ -1,0 +1,5 @@
+cases: data/launch_cases.jsonl
+checks: launch_tests.checks:checks
+agent: launch_tests.agent:keywords
+gate: gate_launch.yml
+runs: 3

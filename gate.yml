@@ -1,0 +1,5 @@
+name: Monday portfolio read go-live gate
+max_critical_failures: 0
+rules:
+  - name: all agencies
+    min_pass: 27
