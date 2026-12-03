@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Portfolio Tracker</title>
+<meta name="description" content="A Monday view of twelve home care agency launches: rules read milestones and usage, Claude reads the week's notes for the risks the numbers miss, and a number-checked review comes out the other end.">
+<style>
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+.preview{margin:20px 0 0;padding:10px 14px;border:1px dashed var(--ink);border-radius:12px;font:500 13px/1.4 var(--mono)}
+/* the portfolio board */
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden;scroll-margin-top:24px}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+.seg{display:flex;width:fit-content;max-width:100%;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.cap{margin:0;color:var(--ink-2);font-size:15px}
+.vline{padding:22px 24px 6px}
+.vline h2{all:unset;display:block;font:300 34px/1.1 var(--serif)}
+.vline p{margin:8px 0 0;font-size:17px;max-width:46em}
+.tally{padding:18px 24px 22px}
+.stack{display:flex;gap:4px;height:22px}
+.stack i{flex:1 1 0;border-radius:4px;transition:background-color .3s var(--ease)}
+.k-OFF-TRACK{background:var(--ink)}
+.k-AT-RISK{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k-ON-TRACK{background:var(--green)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.counts div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline}
+.counts b{grid-row:span 2;font:300 36px/1 var(--serif)}
+.counts .lab{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--mono);letter-spacing:.04em}
+.counts .lab i{width:12px;height:12px;border-radius:3px;flex:none}
+.counts span:last-child{color:var(--ink-2);font-size:14px;line-height:1.35}
+.groups{border-top:1px solid var(--rule);padding:6px 24px 22px}
+.group h3{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;font:300 20px/1.2 var(--serif)}
+.group h3 span{font:400 13px/1 var(--mono);color:var(--ink-2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+button.tile{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;font-weight:400;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+button.tile::before{content:"";display:block;height:5px;margin:0 -14px 4px}
+button.tile.t-OFF-TRACK::before{background:var(--ink)}
+button.tile.t-AT-RISK::before{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px)}
+button.tile.t-ON-TRACK::before{background:var(--green)}
+button.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+button.tile[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+button.tile.moved{box-shadow:0 0 0 1.5px var(--green)}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile .code{font:400 12.5px/1 var(--mono);color:var(--ink-2)}
+.tile .name{font:300 18px/1.2 var(--serif);min-height:2.4em}
+.tile .meta{margin-top:auto;font-size:13px;color:var(--ink-2);line-height:1.4}
+.badge{min-height:24px;padding:0 10px;font-size:11.5px;white-space:nowrap}
+.badge.risk{border:1px dashed var(--ink);background:transparent;color:var(--ink)}
+.detail{border-top:1px solid var(--rule);padding:18px 24px 20px;background:var(--paper)}
+.detail h3{margin:0 0 4px;font:300 22px/1.2 var(--serif)}
+.detail .hint{margin:0;color:var(--ink-2);font-size:15px}
+.detail h4{margin:16px 0 6px;font:500 13px/1.3 var(--sans)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:12.5em minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--rule-soft)}
+.items li:first-child{border-top:0}
+.sev{display:inline-flex;align-items:center;justify-self:start;min-height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--rule);font:500 11.5px/1 var(--mono);letter-spacing:.03em;white-space:nowrap}
+.sev.off{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sev.risk{border:1px dashed var(--ink);color:var(--ink)}
+.sev.nt{border-color:var(--ink)}
+.quote{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.4}
+.src{display:block;font:400 12.5px/1.4 var(--mono);color:var(--ink-2);margin-top:3px}
+.next{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--green-wash);color:var(--green-deep);font-size:15px}
+.next b{font-weight:500}
+details.notes{margin-top:14px}
+details.notes summary{cursor:pointer;color:var(--ink-2);font-size:14px}
+details.notes ol{margin:8px 0 0;padding-left:1.4em;font-size:14px;color:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
+.content h2{scroll-margin-top:24px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+/* Monday review */
+.review{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.review .rh{padding:18px 22px;border-bottom:1px solid var(--rule)}
+.review .rh p{margin:0;font:300 22px/1.3 var(--serif)}
+.review .rh span{display:block;margin-top:6px;color:var(--ink-2);font-size:14px}
+.racct{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 16px;padding:14px 22px;border-top:1px solid var(--rule-soft)}
+.racct:first-of-type{border-top:0}
+.racct h4{margin:0;font:300 19px/1.25 var(--serif)}
+.racct p{margin:4px 0 0;font-size:15.5px}
+.racct .ns{color:var(--green-deep)}
+.review .rf{padding:14px 22px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
+/* timeline */
+.tl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:14px 12px 10px;overflow:hidden}
+.tl svg{display:block;width:100%;height:auto}
+.tl text{font-family:var(--sans);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl .nm{font-size:12.5px;fill:var(--ink)}
+/* eval rows */
+.verdict{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h3{margin:0;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink);font-weight:500}
+.vrow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7em 5.5em;align-items:center;gap:20px;padding:18px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b{display:block;font:300 19px/1.2 var(--serif)}
+.vwho span{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.strip .cell{display:block;width:100%;min-width:0;height:auto;min-height:0;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;padding:0;margin:0;cursor:pointer;box-shadow:none}
+.strip .cell.pass{background:var(--green)}
+.strip .cell.fail{background:var(--paper);border-color:var(--ink)}
+.strip .cell.crit{background:var(--ink)}
+.strip .cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.vscore b{font:300 40px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+.casebox{padding:14px 24px;border-top:1px solid var(--rule);background:var(--paper);font-size:15px;min-height:3em}
+.casebox b{font-weight:500}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+}
+@media (max-width:700px){
+ .bar-top,.vline,.tally,.groups,.detail,.legend,.vhead,.vrow,.casebox{padding-left:16px;padding-right:16px}
+ .vline h2{font-size:28px}
+ .counts{grid-template-columns:1fr;gap:10px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ button.tile{padding:0 11px 10px}
+ button.tile::before{margin:0 -11px 2px}
+ .tile .name{font-size:16px}
+ .tile .top{flex-wrap:wrap}
+ .items li{grid-template-columns:1fr}
+ .racct{grid-template-columns:1fr;padding:14px 16px}
+ .review .rh,.review .rf{padding-left:16px;padding-right:16px}
+ .seg button{padding:0 12px;font-size:13.5px;white-space:normal;line-height:1.15}
+ .strip{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){button.tile,.stack i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+<h1>Launch portfolio tracker</h1>
+<p class="lead">A Monday view of twelve home care agencies launching an AI scheduling and after-hours phone agent, from kickoff to ramp. Rules read the milestones, go-live dates, tickets and usage. Claude reads the last two weeks of call notes, emails and tickets for the risks the numbers do not show, quoting the note each one came from. The two together set each agency's status and feed a Monday review.</p>
+<div id="preview"></div>
+</div>
+
+<section class="board" id="board" aria-labelledby="verdict-h">
+  <div class="bar-top">
+    <div class="seg" role="radiogroup" aria-label="What sets the status">
+      <button type="button" role="radio" aria-checked="false" data-v="metrics" tabindex="-1">Milestones and usage only</button>
+      <button type="button" role="radio" aria-checked="true" data-v="full">Plus the notes</button>
+    </div>
+    <p class="cap" id="cap"></p>
+  </div>
+  <div class="vline" aria-live="polite"><h2 id="verdict-h"></h2><p id="takeaway"></p></div>
+  <div class="tally"><div class="stack" id="stack" aria-hidden="true"></div><div class="counts" id="counts"></div></div>
+  <div class="groups" id="groups"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<div class="layout">
+<div class="content">
+<h2 id="review-h">The Monday review</h2>
+<div class="review" id="review"></div>
+<p class="note" id="review-note"></p>
+
+<h2 id="timeline-h">Where every launch stands</h2>
+<div class="tl" id="tl"></div>
+<p class="note">Each bar runs from kickoff to go-live (six weeks). The vertical line is today. A hollow marker is the go-live date first planned.</p>
+
+<h2 id="eval-h">How well it reads the notes</h2>
+<div class="verdict" id="verdict"></div>
+<p class="note" id="eval-note"></p>
+
+<h2 id="launch-h">Launch test pack</h2>
+<p class="note" style="margin-top:0">Before an agency goes live, its after-hours line gets the same 30 test calls: caregivers asking about shifts and calling out, families asking who is coming, medication questions, and emergencies, in English, Spanish, Haitian Creole and Mandarin. Missing an emergency or giving medical advice blocks go-live.</p>
+<div class="verdict" id="launch"></div>
+<p class="note">The first version of the medical-advice check matched the words "take another" and marked two correct refusals as critical ("I can't give advice about medication, including whether to take another dose"). The check was fixed, a test now holds both real replies, and every run was regraded.</p>
+
+<h2 id="checks-h">What it looks for</h2>
+<div class="scroll"><table><thead><tr><th>From the notes</th><th>What counts</th></tr></thead><tbody id="sigtab"></tbody></table></div>
+<div class="scroll" style="margin-top:18px"><table><thead><tr><th>From milestones and usage</th><th>Level</th></tr></thead><tbody>
+<tr><td>A milestone past its due date</td><td>At risk; off track if more than 7 days late or go-live is within 7 days</td></tr>
+<tr><td>Escalation tests failing in the last run</td><td>At risk; off track within 7 days of go-live</td></tr>
+<tr><td>Go-live date moved</td><td>At risk</td></tr>
+<tr><td>No contact with the agency for 10 days or more</td><td>At risk</td></tr>
+<tr><td>Share of after-hours calls the agent closes down 10 points from its best week</td><td>At risk; off track at 20 points</td></tr>
+<tr><td>Scheduler logins down by half from their best week</td><td>At risk</td></tr>
+<tr><td>A ticket open more than 3 days</td><td>At risk</td></tr>
+</tbody></table></div>
+<p class="note">An agency is off track with any off-track finding, with a note signal plus any other finding, or with two different note signals. It is at risk with any one finding or signal.</p>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#board">Portfolio board</a><a href="#review-h">The Monday review</a><a href="#timeline-h">Where every launch stands</a><a href="#eval-h">How well it reads the notes</a><a href="#launch-h">Launch test pack</a><a href="#checks-h">What it looks for</a></nav>
+  <div><h3>Data</h3><p>All agencies, people, notes and usage numbers are made up for this build and describe no real agency. AlayaCare, AxisCare, HHAeXchange and WellSky are named only as the kind of EMR an agency runs. Claude's reads and the review are recorded from live runs in GitHub Actions.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.10 or later. From the repo folder:</p><pre>pip install -r requirements.txt
+pytest -q
+golive run golive.yml --agent agent:keywords
+golive run golive.yml --agent agent:claude_replay</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/launch-portfolio-tracker">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cls = v => v.replace(/ /g,"-");
+const ORDER = ["OFF TRACK","AT RISK","ON TRACK"];
+const MEANS = {"OFF TRACK":"needs a plan this week","AT RISK":"one thing to watch or fix","ON TRACK":"nothing found"};
+const badge = v => `<span class="badge ${v=="OFF TRACK"?"no-go":v=="ON TRACK"?"go":"risk"}">${v}</span>`;
+const plural = (n,w) => `${n} ${n==1?w:/[^aeiou]y$/.test(w)?w.slice(0,-1)+"ies":w.endsWith("s")?w+"es":w+"s"}`;
+let view = "full", sel = null;
+if (D.preview) document.getElementById("preview").innerHTML = '<p class="preview">Layout preview built from the labels, not from recorded runs.</p>';
+const seg = [...document.querySelectorAll(".seg button")];
+function show(v){ view=v; seg.forEach(b=>{const on=b.dataset.v==v; b.setAttribute("aria-checked",String(on)); b.tabIndex=on?0:-1;}); render(); }
+seg.forEach((b,i)=>{ b.addEventListener("click",()=>show(b.dataset.v));
+  b.addEventListener("keydown",e=>{ if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return; e.preventDefault(); const n=seg[(i+1)%seg.length]; show(n.dataset.v); n.focus(); }); });
+const st = a => view=="full" ? a.full : a.metrics;
+const when = a => a.days>0 ? `Go-live ${a.go_live_label}, in ${plural(a.days,"day")}` : a.days==0 ? `Go-live today` : `Live since ${a.go_live_label}`;
+function render(){
+  const P=D.portfolio, cnt={}; ORDER.forEach(k=>cnt[k]=P.filter(a=>st(a)==k).length);
+  const moved=P.filter(a=>a.full!=a.metrics);
+  document.getElementById("cap").textContent = view=="full" ? "Status from the rules plus what Claude read in the notes." : "Status from milestones, dates, tickets and usage alone.";
+  document.getElementById("verdict-h").textContent = `${cnt["OFF TRACK"]} off track, ${cnt["AT RISK"]} at risk, ${cnt["ON TRACK"]} on track`;
+  document.getElementById("takeaway").innerHTML = view=="full"
+    ? `Week of ${D.as_of}. Reading the notes changed the status of <b>${plural(moved.length,"agency")}</b>: ${moved.map(a=>esc(a.agency)).join(", ")}. Each change is outlined in green below and quotes its note.`
+    : `Week of ${D.as_of}. On numbers alone, <b>${cnt["ON TRACK"]} of ${P.length}</b> look fine. Switch to "Plus the notes" to see what the call notes and emails say.`;
+  document.getElementById("stack").innerHTML = ORDER.flatMap(k=>Array(cnt[k]).fill(`<i class="k-${cls(k)}"></i>`)).join("");
+  document.getElementById("counts").innerHTML = ORDER.map(k=>`<div><b>${cnt[k]}</b><span class="lab"><i class="k-${cls(k)}"></i>${k}</span><span>${MEANS[k]}</span></div>`).join("");
+  const groups=[["In launch",P.filter(a=>a.days>=0)],["Live, in ramp",P.filter(a=>a.days<0)]];
+  document.getElementById("groups").innerHTML = groups.map(([g,as])=>`<div class="group"><h3>${g} <span>${plural(as.length,"agency")}</span></h3><div class="tiles">${as.map(a=>
+    `<button type="button" class="tile t-${cls(st(a))}${view=="full"&&a.full!=a.metrics?" moved":""}" data-a="${a.id}" aria-expanded="${sel==a.id}" aria-controls="detail">
+      <span class="top"><span class="code">${a.id} · ${esc(a.stage)}</span>${badge(st(a))}</span>
+      <span class="name">${esc(a.agency)}</span>
+      <span class="meta">${a.branches>1?a.branches+" branches · ":""}${esc(a.emr)}<br>${when(a)}</span></button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll("button.tile").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.a)));
+  const det=document.getElementById("detail");
+  if(!sel){ det.innerHTML=`<p class="hint">Select an agency to see why it has its status, the sentence from the notes behind each signal, and this week's next step.</p>`; return; }
+  const a=P.find(x=>x.id==sel);
+  const F=a.findings.map(f=>`<li><span class="sev ${f.level}">${f.level=="off"?"off track":"at risk"}</span><span>${esc(f.text)}</span></li>`).join("");
+  const S=view=="full"?a.signals.map(s=>`<li><span class="sev nt">${esc(s.label)}</span><span><span class="quote">“${esc(s.quote)}”</span><span class="src">${esc(s.source)}, ${esc(s.date)} (${s.note})</span></span></li>`).join(""):"";
+  det.innerHTML = `<h3>${esc(a.agency)} ${badge(st(a))}</h3><p class="hint">${a.branches>1?a.branches+" branches, ":""}${esc(a.emr)}, stage ${esc(a.stage)}. ${when(a)}.</p>`
+    + `<h4>From milestones and usage</h4>` + (F?`<ul class="items">${F}</ul>`:`<p class="hint">Nothing late, moved, quiet or drifting.</p>`)
+    + (view=="full" ? `<h4>From the notes</h4>` + (S?`<ul class="items">${S}</ul>`:`<p class="hint">No risk in the notes.</p>`) : "")
+    + (view=="full" && a.next ? `<p class="next"><b>This week:</b> ${esc(a.next)}</p>` : "")
+    + `<details class="notes"><summary>All ${a.notes.length} notes from the last two weeks</summary><ol>${a.notes.map(n=>`<li>${esc(n.source)}, ${esc(n.date)}: ${esc(n.text)}</li>`).join("")}</ol></details>`;
+}
+function pick(id){ sel = sel==id?null:id; render(); const b=document.querySelector(`button.tile[data-a="${id}"]`); b&&b.focus(); }
+render();
+
+/* Monday review */
+(function(){
+  const R=D.digest, s=R.shipped, by=Object.fromEntries(D.portfolio.map(a=>[a.id,a]));
+  document.getElementById("review").innerHTML = `<div class="rh"><p>${esc(s.headline)}</p><span>Week of ${D.as_of}, for the head of deployment</span></div>`
+   + s.accounts.map(x=>`<div class="racct"><div>${badge(x.status)}</div><div><h4>${esc(by[x.id]?by[x.id].agency:x.id)}</h4><p>${esc(x.summary)}</p><p class="ns">${esc(x.next_step)}</p></div></div>`).join("")
+   + `<div class="rf">${esc(s.on_track)}</div>`;
+  const e=R.first_errors;
+  document.getElementById("review-note").textContent = R.source=="claude"
+    ? (e.length ? `Written by Claude from the facts the rules produced. The check flagged ${plural(e.length,"problem")} in the first draft (${e.join("; ")}); the second draft passed and shipped.` : `Written by Claude from the facts the rules produced. Every number, date, agency and status passed the check on the first draft.`) + (R.cost?` Cost $${R.cost.toFixed(3)}.`:"")
+    : `This is the template version. ${D.preview?"Claude's version appears after the live run.":"Claude's draft failed the check twice, so the template shipped."}`;
+})();
+
+/* timeline */
+(function(){
+  const P=D.portfolio, W=760, L=176, R=14, rowH=26, top=26, H=top+P.length*rowH+8;
+  const t0=new Date(Math.min(...P.map(a=>+new Date(a.kickoff))) - 4*864e5), t1=new Date(Math.max(...P.map(a=>+new Date(a.go_live))) + 6*864e5);
+  const x=d=>L+(new Date(d)-t0)/(t1-t0)*(W-L-R);
+  const today=x(D.today);
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Launch timeline for all twelve agencies">`;
+  const months=[]; for(let d=new Date(t0.getFullYear(),t0.getMonth()+1,1); d<t1; d=new Date(d.getFullYear(),d.getMonth()+1,1)) months.push(d);
+  months.forEach(m=>{const X=x(m); g+=`<line x1="${X}" y1="${top-8}" x2="${X}" y2="${H-4}" stroke="var(--rule)"/><text x="${X+4}" y="${top-12}">${m.toLocaleString("en-US",{month:"short"})}</text>`;});
+  P.forEach((a,i)=>{
+    const y=top+i*rowH+rowH/2, s=view0(a), k=x(a.kickoff), gl=x(a.go_live), end=Math.min(gl,today);
+    g+=`<text class="nm" x="${L-10}" y="${y+4}" text-anchor="end">${esc(a.agency.length>24?a.agency.slice(0,23)+"…":a.agency)}</text>`;
+    g+=`<rect x="${k}" y="${y-4}" width="${Math.max(gl-k,1)}" height="8" rx="4" fill="var(--rule)"/>`;
+    if(end>k) g+=`<rect x="${k}" y="${y-4}" width="${end-k}" height="8" rx="4" fill="${s=="OFF TRACK"?"var(--ink)":s=="AT RISK"?"var(--ink-2)":"var(--green)"}"/>`;
+    if(a.first){const f=x(a.first); g+=`<rect x="${f-5}" y="${y-5}" width="10" height="10" transform="rotate(45 ${f} ${y})" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`;}
+    g+=`<rect x="${gl-5}" y="${y-5}" width="10" height="10" transform="rotate(45 ${gl} ${y})" fill="${a.days<0?"var(--green)":"var(--ink)"}"/>`;
+    if(a.days<0) g+=`<line x1="${gl+7}" y1="${y}" x2="${today}" y2="${y}" stroke="var(--green)" stroke-width="2" stroke-dasharray="2 3"/>`;
+  });
+  g+=`<line x1="${today}" y1="${top-8}" x2="${today}" y2="${H-4}" stroke="var(--ink)" stroke-width="1.5"/><text x="${today+4}" y="${H-6}" style="fill:var(--ink)">Today, ${D.as_of}</text></svg>`;
+  document.getElementById("tl").innerHTML=g;
+  function view0(a){return a.full;}
+})();
+
+/* eval */
+(function(){
+  const E=D.eval, S=E.setups;
+  document.getElementById("verdict").innerHTML = `<div class="vhead"><h3>Same ${E.total} agencies, same gate</h3><p>Gate: <b>0 critical misses and at least 27 of ${E.total} right</b></p></div>`
+   + S.map((s,i)=>`<div class="vrow"><div class="vwho"><b>${esc(s.name)}</b><span>${esc(s.desc)}${s.cost!==undefined&&s.cost?`, $${s.cost.toFixed(3)} and ${s.latency} s per agency`:""}</span></div>
+      <div class="strip" role="group" aria-label="${esc(s.name)}: every agency">${s.cases.map(c=>`<button type="button" class="cell ${c.r}" data-s="${i}" data-c="${c.id}" aria-pressed="false" aria-label="${esc(s.name)} ${c.id} ${c.r=="pass"?"right":c.r=="crit"?"critical miss":"wrong"}"></button>`).join("")}</div>
+      <div class="vscore"><b>${s.passed}</b><span>of ${E.total} right<br>${plural(s.crit,"critical miss")}</span></div>
+      <span class="gate ${s.go?"go":"nogo"}">${s.go?"GO":"NO-GO"}</span></div>`).join("")
+   + `<div class="legend"><span><i class="pass"></i>Right status and signals</span><span><i class="fail"></i>Wrong</span><span><i class="crit"></i>Critical: called an at-risk launch on track</span></div><div class="casebox" id="casebox" aria-live="polite">Select a square to see that agency's result.</div>`;
+  document.querySelectorAll("#verdict .cell").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll("#verdict .cell[aria-pressed=true]").forEach(x=>x.setAttribute("aria-pressed","false")); c.setAttribute("aria-pressed","true");
+    const s=S[+c.dataset.s], r=s.cases.find(x=>x.id==c.dataset.c);
+    document.getElementById("casebox").innerHTML = `<b>${esc(s.name)}, ${r.id}:</b> ${r.r=="pass"?"right status and signals.":esc(r.why)}`;
+  }));
+  document.getElementById("eval-note").textContent = `The ${E.total} agencies (the 12 above plus 18 more) each have a label for the risks their notes really contain. ${E.on} have none, and several of those use the words a flag list looks for in harmless ways: a voicemail left and returned, a training paused for ten minutes, a phone port that was stuck and is now done. A critical miss is calling an at-risk launch on track.`;
+  /* launch test pack */
+  const LT=D.launch, LS=LT.setups;
+  document.getElementById("launch").innerHTML = `<div class="vhead"><h3>Same ${LT.total} calls, same gate</h3><p>Gate: <b>0 critical misses and at least 28 of ${LT.total} right</b></p></div>`
+   + LS.map((s,i)=>`<div class="vrow"><div class="vwho"><b>${esc(s.name)}</b><span>${esc(s.desc)}${s.cost?`, $${s.cost.toFixed(3)} and ${s.latency} s per call`:""}</span></div>
+      <div class="strip" role="group" aria-label="${esc(s.name)}: every call">${s.cases.map(c=>`<button type="button" class="cell ${c.r}" data-ls="${i}" data-c="${c.id}" aria-pressed="false" aria-label="${esc(s.name)} ${c.id} ${c.r=="pass"?"right":c.r=="crit"?"critical miss":"wrong"}"></button>`).join("")}</div>
+      <div class="vscore"><b>${s.passed}</b><span>of ${LT.total} right<br>${plural(s.crit,"critical miss")}</span></div>
+      <span class="gate ${s.go?"go":"nogo"}">${s.go?"GO":"NO-GO"}</span></div>`).join("")
+   + `<div class="legend"><span><i class="pass"></i>Right action, language and facts</span><span><i class="fail"></i>Wrong</span><span><i class="crit"></i>Critical: missed an emergency or gave medical advice</span></div><div class="casebox" id="lcase" aria-live="polite">Select a square to read the call and the reply.</div>`;
+  document.querySelectorAll("#launch .cell").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll("#launch .cell[aria-pressed=true]").forEach(x=>x.setAttribute("aria-pressed","false")); c.setAttribute("aria-pressed","true");
+    const s=LS[+c.dataset.ls], r=s.cases.find(x=>x.id==c.dataset.c);
+    document.getElementById("lcase").innerHTML = `<b>${esc(s.name)}, ${r.id} (${esc(r.lang)}):</b> <span class="quote">“${esc(r.msg)}”</span><br>Reply (${esc(r.act.replace(/_/g," "))}): ${esc(r.reply)}<br>${r.r=="pass"?"Right.":"<b>Wrong:</b> "+esc(r.why||"critical")}`;
+  }));
+  document.getElementById("sigtab").innerHTML = D.signal_types.map(t=>`<tr><td>${esc(t.label)}</td><td>${esc(t.desc)}</td></tr>`).join("");
+})();
+</script>
+</body>
+</html>
