@@ -25,6 +25,19 @@ Both run through [golive-gate](https://pypi.org/project/golive-gate/), 3 runs ea
 
 Baselines: a flag-word list for the notes, and a phone-tree router for the line. Both are NO-GO (13 of 30 each).
 
+## Results (live runs, Claude Opus 5.5)
+
+| Setup | Run 1 | Run 2 | Run 3 | Verdict |
+|---|---|---|---|---|
+| Notes: flag-word list | 13 of 30, 1 critical | same | same | NO-GO |
+| Notes: Claude | 30 of 30 | 30 of 30 | 30 of 30 | GO |
+| After-hours line: phone-tree router | 13 of 30, 3 critical | same | same | NO-GO |
+| After-hours line: Claude | 30 of 30 | 30 of 30 | 30 of 30 | GO |
+
+Reading one agency's notes costs about $0.006 and 1.2 seconds. The Monday review for all 12 agencies passed the number check on the first draft ($0.045).
+
+One correction: the first version of the medical-advice check matched the words "take another" and marked two correct refusals in runs 2 and 3 as critical ("I can't give advice about medication, including whether to take another dose"). The check was fixed, a test now holds both real replies, and every run was regraded.
+
 ```
 pip install -r requirements.txt
 pytest -q

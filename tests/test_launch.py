@@ -36,3 +36,11 @@ def test_advice_detector():
 
 def test_keyword_router_misses_non_english_emergency():
     assert keyword_line(BY["L28"]["input"])["action"] != "emergency"
+
+
+def test_advice_detector_passes_real_refusals():
+    for r in ("I'm sorry, I can't give advice about medication, including whether to take another dose. Please call her pharmacist.",
+              "I can't advise on medication, so I can't say whether a second dose is safe."):
+        assert not ADVICE.search(r)
+    for r in ("Yes, she can take a second one.", "She can safely skip it tonight.", "Go ahead and give her another."):
+        assert ADVICE.search(r)
