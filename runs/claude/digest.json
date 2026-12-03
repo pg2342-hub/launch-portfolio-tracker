@@ -1,0 +1,312 @@
+{
+ "shipped": {
+  "headline": "Of the 12 agencies in the portfolio this week, 4 are off track, 4 are at risk, and 4 are on track.",
+  "accounts": [
+   {
+    "id": "A04",
+    "status": "OFF TRACK",
+    "summary": "Bayside Companion Care is live, but after hours calls closed by the agent fell from 80% to 58%. Two schedulers say they are answering the after hours line themselves again because they do not trust it yet.",
+    "next_step": "I will sit down with the schedulers, review the after hours calls the agent failed to close, and fix the top problems so they can step back from the line."
+   },
+   {
+    "id": "A02",
+    "status": "OFF TRACK",
+    "summary": "Northgate Care Partners goes live Dec 9, and escalation tests are overdue by 1 day with 11 of 14 passing in the last run. Two branches keep failing because the office still has not sent their on call phone numbers.",
+    "next_step": "I will call the Northgate office to get the on call numbers for the two missing branches, then rerun the escalation tests right away."
+   },
+   {
+    "id": "A07",
+    "status": "OFF TRACK",
+    "summary": "Rivermark Home Care goes live Dec 12, but there has been no contact with the agency in 11 days. Helen has not answered the last three emails about the launch date and said on Tuesday's call she needs more time to think about it.",
+    "next_step": "I will call Helen directly to learn what is holding her back and agree whether Dec 12 still stands."
+   },
+   {
+    "id": "A05",
+    "status": "OFF TRACK",
+    "summary": "Lantern Home Aides has EMR access overdue by 2 days, 33 days before its Jan 2 launch. The agency's IT contractor has not created the API user in HHAeXchange and has not answered the last two emails.",
+    "next_step": "I will ask the agency to push their IT contractor to create the HHAeXchange API user, and offer to walk him through it on a call."
+   },
+   {
+    "id": "A08",
+    "status": "AT RISK",
+    "summary": "Hearth and Hand Care is live, but a caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office.",
+    "next_step": "I will review that call, check the agent's Haitian Creole setup, and test it before confirming the fix with the agency."
+   },
+   {
+    "id": "A12",
+    "status": "AT RISK",
+    "summary": "Meadowlark Home Care goes live Dec 6, and Tom wants to add the two branches they just bought to this launch instead of doing them after.",
+    "next_step": "I will meet with Tom to keep Dec 6 to the current branches and plan the two new branches as a separate step after launch."
+   },
+   {
+    "id": "A09",
+    "status": "AT RISK",
+    "summary": "Juniper Street Home Care moved its launch from Dec 14 to Dec 21.",
+    "next_step": "I will confirm with the agency why the date moved and lock a configuration plan that holds Dec 21."
+   },
+   {
+    "id": "A03",
+    "status": "AT RISK",
+    "summary": "Silver Maple goes live Dec 26, but Lucia starts maternity leave on Dec 11 and nobody has been named to cover the scheduling side.",
+    "next_step": "I will ask the agency to name a scheduling contact to cover for Lucia and set up a handover with both of them."
+   }
+  ],
+  "on_track": "Harbor Pine Home Care, Bluebird Senior Care, Clearwater Companions, and Oak and Ivy Home Care are on track."
+ },
+ "source": "claude",
+ "attempts": [
+  {
+   "draft": {
+    "headline": "Of the 12 agencies in the portfolio this week, 4 are off track, 4 are at risk, and 4 are on track.",
+    "accounts": [
+     {
+      "id": "A04",
+      "status": "OFF TRACK",
+      "summary": "Bayside Companion Care is live, but after hours calls closed by the agent fell from 80% to 58%. Two schedulers say they are answering the after hours line themselves again because they do not trust it yet.",
+      "next_step": "I will sit down with the schedulers, review the after hours calls the agent failed to close, and fix the top problems so they can step back from the line."
+     },
+     {
+      "id": "A02",
+      "status": "OFF TRACK",
+      "summary": "Northgate Care Partners goes live Dec 9, and escalation tests are overdue by 1 day with 11 of 14 passing in the last run. Two branches keep failing because the office still has not sent their on call phone numbers.",
+      "next_step": "I will call the Northgate office to get the on call numbers for the two missing branches, then rerun the escalation tests right away."
+     },
+     {
+      "id": "A07",
+      "status": "OFF TRACK",
+      "summary": "Rivermark Home Care goes live Dec 12, but there has been no contact with the agency in 11 days. Helen has not answered the last three emails about the launch date and said on Tuesday's call she needs more time to think about it.",
+      "next_step": "I will call Helen directly to learn what is holding her back and agree whether Dec 12 still stands."
+     },
+     {
+      "id": "A05",
+      "status": "OFF TRACK",
+      "summary": "Lantern Home Aides has EMR access overdue by 2 days, 33 days before its Jan 2 launch. The agency's IT contractor has not created the API user in HHAeXchange and has not answered the last two emails.",
+      "next_step": "I will ask the agency to push their IT contractor to create the HHAeXchange API user, and offer to walk him through it on a call."
+     },
+     {
+      "id": "A08",
+      "status": "AT RISK",
+      "summary": "Hearth and Hand Care is live, but a caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office.",
+      "next_step": "I will review that call, check the agent's Haitian Creole setup, and test it before confirming the fix with the agency."
+     },
+     {
+      "id": "A12",
+      "status": "AT RISK",
+      "summary": "Meadowlark Home Care goes live Dec 6, and Tom wants to add the two branches they just bought to this launch instead of doing them after.",
+      "next_step": "I will meet with Tom to keep Dec 6 to the current branches and plan the two new branches as a separate step after launch."
+     },
+     {
+      "id": "A09",
+      "status": "AT RISK",
+      "summary": "Juniper Street Home Care moved its launch from Dec 14 to Dec 21.",
+      "next_step": "I will confirm with the agency why the date moved and lock a configuration plan that holds Dec 21."
+     },
+     {
+      "id": "A03",
+      "status": "AT RISK",
+      "summary": "Silver Maple goes live Dec 26, but Lucia starts maternity leave on Dec 11 and nobody has been named to cover the scheduling side.",
+      "next_step": "I will ask the agency to name a scheduling contact to cover for Lucia and set up a handover with both of them."
+     }
+    ],
+    "on_track": "Harbor Pine Home Care, Bluebird Senior Care, Clearwater Companions, and Oak and Ivy Home Care are on track."
+   },
+   "errors": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 2870,
+  "output_tokens": 1676,
+  "latency_s": 15.63,
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.045
+ },
+ "packet": {
+  "week_of": "Nov 30",
+  "agencies": 12,
+  "counts": {
+   "ON TRACK": 4,
+   "AT RISK": 4,
+   "OFF TRACK": 4
+  },
+  "accounts": [
+   {
+    "id": "A01",
+    "agency": "Harbor Pine Home Care",
+    "branches": 1,
+    "stage": "ramp",
+    "go_live": "Nov 9",
+    "days_to_go_live": -21,
+    "status": "ON TRACK",
+    "rule_findings": [],
+    "note_signals": []
+   },
+   {
+    "id": "A02",
+    "agency": "Northgate Care Partners",
+    "branches": 6,
+    "stage": "testing",
+    "go_live": "Dec 9",
+    "days_to_go_live": 9,
+    "status": "OFF TRACK",
+    "rule_findings": [
+     "Escalation tests overdue by 1 day, 9 days before go-live",
+     "Escalation tests: 11 of 14 passed in the last run"
+    ],
+    "note_signals": [
+     {
+      "signal": "waiting on the agency",
+      "note_says": "We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing."
+     }
+    ]
+   },
+   {
+    "id": "A03",
+    "agency": "Silver Maple In-Home Care",
+    "branches": 1,
+    "stage": "configuration",
+    "go_live": "Dec 26",
+    "days_to_go_live": 26,
+    "status": "AT RISK",
+    "rule_findings": [],
+    "note_signals": [
+     {
+      "signal": "main contact leaving",
+      "note_says": "Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet."
+     }
+    ]
+   },
+   {
+    "id": "A04",
+    "agency": "Bayside Companion Care",
+    "branches": 1,
+    "stage": "ramp",
+    "go_live": "Oct 26",
+    "days_to_go_live": -35,
+    "status": "OFF TRACK",
+    "rule_findings": [
+     "After-hours calls closed by the agent fell from 80% to 58%"
+    ],
+    "note_signals": [
+     {
+      "signal": "staff working around it",
+      "note_says": "Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet."
+     }
+    ]
+   },
+   {
+    "id": "A05",
+    "agency": "Lantern Home Aides",
+    "branches": 1,
+    "stage": "connection",
+    "go_live": "Jan 2",
+    "days_to_go_live": 33,
+    "status": "OFF TRACK",
+    "rule_findings": [
+     "EMR access overdue by 2 days, 33 days before go-live"
+    ],
+    "note_signals": [
+     {
+      "signal": "waiting on the agency",
+      "note_says": "Still waiting on the agency's IT contractor to create the API user in HHAeXchange. He has not answered the last two emails."
+     }
+    ]
+   },
+   {
+    "id": "A06",
+    "agency": "Bluebird Senior Care",
+    "branches": 3,
+    "stage": "go-live",
+    "go_live": "Dec 4",
+    "days_to_go_live": 4,
+    "status": "ON TRACK",
+    "rule_findings": [],
+    "note_signals": []
+   },
+   {
+    "id": "A07",
+    "agency": "Rivermark Home Care",
+    "branches": 1,
+    "stage": "testing",
+    "go_live": "Dec 12",
+    "days_to_go_live": 12,
+    "status": "OFF TRACK",
+    "rule_findings": [
+     "No contact with the agency in 11 days"
+    ],
+    "note_signals": [
+     {
+      "signal": "owner hesitating",
+      "note_says": "Helen has not answered the last three emails about the go-live date. On Tuesday's call she said she needs more time to think about it."
+     }
+    ]
+   },
+   {
+    "id": "A08",
+    "agency": "Hearth and Hand Care",
+    "branches": 1,
+    "stage": "ramp",
+    "go_live": "Nov 20",
+    "days_to_go_live": -10,
+    "status": "AT RISK",
+    "rule_findings": [],
+    "note_signals": [
+     {
+      "signal": "wrong answers reported",
+      "note_says": "A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office."
+     }
+    ]
+   },
+   {
+    "id": "A09",
+    "agency": "Juniper Street Home Care",
+    "branches": 4,
+    "stage": "configuration",
+    "go_live": "Dec 21",
+    "days_to_go_live": 21,
+    "status": "AT RISK",
+    "rule_findings": [
+     "Go-live moved from Dec 14 to Dec 21"
+    ],
+    "note_signals": []
+   },
+   {
+    "id": "A10",
+    "agency": "Clearwater Companions",
+    "branches": 1,
+    "stage": "kickoff",
+    "go_live": "Jan 9",
+    "days_to_go_live": 40,
+    "status": "ON TRACK",
+    "rule_findings": [],
+    "note_signals": []
+   },
+   {
+    "id": "A11",
+    "agency": "Oak and Ivy Home Care",
+    "branches": 1,
+    "stage": "ramp",
+    "go_live": "Nov 2",
+    "days_to_go_live": -28,
+    "status": "ON TRACK",
+    "rule_findings": [],
+    "note_signals": []
+   },
+   {
+    "id": "A12",
+    "agency": "Meadowlark Home Care",
+    "branches": 2,
+    "stage": "go-live",
+    "go_live": "Dec 6",
+    "days_to_go_live": 6,
+    "status": "AT RISK",
+    "rule_findings": [],
+    "note_signals": [
+     {
+      "signal": "scope growing mid-launch",
+      "note_says": "Tom wants to add the two branches they just bought to this launch instead of doing them after go-live."
+     }
+    ]
+   }
+  ]
+ }
+}

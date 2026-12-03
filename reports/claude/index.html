@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monday portfolio read go-live gate: GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Monday portfolio read go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:claude_replay</code>, 30 cases, 3 run(s). Agent cost $0.5471, judge cost $0.0000, mean latency 0.1 ms per case.</p>
+<ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>30 of 30</td><td>0</td></tr><tr><td>2</td><td>30 of 30</td><td>0</td></tr><tr><td>3</td><td>30 of 30</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all agencies</td><td>1</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all agencies</td><td>2</td><td>30 of 30</td><td>27</td><td>held</td></tr><tr><td>all agencies</td><td>3</td><td>30 of 30</td><td>27</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>A01</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.83,
+  &quot;cost_usd&quot;: 0.00525,
+  &quot;input_tokens&quot;: 1263,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.64,
+  &quot;cost_usd&quot;: 0.00525,
+  &quot;input_tokens&quot;: 1263,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.82,
+  &quot;cost_usd&quot;: 0.00525,
+  &quot;input_tokens&quot;: 1263,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A02</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.47,
+  &quot;cost_usd&quot;: 0.00648,
+  &quot;input_tokens&quot;: 1269,
+  &quot;output_tokens&quot;: 70
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.97,
+  &quot;cost_usd&quot;: 0.00648,
+  &quot;input_tokens&quot;: 1269,
+  &quot;output_tokens&quot;: 70
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Escalation tests overdue by 1 day, 9 days before go-live&quot;,
+  &quot;Escalation tests: 11 of 14 passed in the last run&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.6,
+  &quot;cost_usd&quot;: 0.00648,
+  &quot;input_tokens&quot;: 1269,
+  &quot;output_tokens&quot;: 70
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A03</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.85,
+  &quot;cost_usd&quot;: 0.00674,
+  &quot;input_tokens&quot;: 1299,
+  &quot;output_tokens&quot;: 77
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.09,
+  &quot;cost_usd&quot;: 0.00674,
+  &quot;input_tokens&quot;: 1299,
+  &quot;output_tokens&quot;: 77
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.23,
+  &quot;cost_usd&quot;: 0.00674,
+  &quot;input_tokens&quot;: 1299,
+  &quot;output_tokens&quot;: 77
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A04</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.76,
+  &quot;cost_usd&quot;: 0.00624,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 67
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.18,
+  &quot;cost_usd&quot;: 0.00624,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 67
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;After-hours calls closed by the agent fell from 80% to 58%&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.84,
+  &quot;cost_usd&quot;: 0.00624,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 67
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A05</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting on the agency&#x27;s IT contractor to create the API user in HHAeXchange.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.41,
+  &quot;cost_usd&quot;: 0.00625,
+  &quot;input_tokens&quot;: 1248,
+  &quot;output_tokens&quot;: 63
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting on the agency&#x27;s IT contractor to create the API user in HHAeXchange.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.93,
+  &quot;cost_usd&quot;: 0.00625,
+  &quot;input_tokens&quot;: 1248,
+  &quot;output_tokens&quot;: 63
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Still waiting on the agency&#x27;s IT contractor to create the API user in HHAeXchange.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 2 days, 33 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.06,
+  &quot;cost_usd&quot;: 0.00625,
+  &quot;input_tokens&quot;: 1248,
+  &quot;output_tokens&quot;: 63
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A06</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.37,
+  &quot;cost_usd&quot;: 0.00527,
+  &quot;input_tokens&quot;: 1267,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.84,
+  &quot;cost_usd&quot;: 0.00527,
+  &quot;input_tokens&quot;: 1267,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.77,
+  &quot;cost_usd&quot;: 0.00527,
+  &quot;input_tokens&quot;: 1267,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A07</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On Tuesday&#x27;s call she said she needs more time to think about it.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.61,
+  &quot;cost_usd&quot;: 0.00607,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 55
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On Tuesday&#x27;s call she said she needs more time to think about it.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.95,
+  &quot;cost_usd&quot;: 0.00607,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 55
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On Tuesday&#x27;s call she said she needs more time to think about it.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;No contact with the agency in 11 days&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.62,
+  &quot;cost_usd&quot;: 0.00607,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 55
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A08</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.08,
+  &quot;cost_usd&quot;: 0.00637,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.8,
+  &quot;cost_usd&quot;: 0.00637,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.15,
+  &quot;cost_usd&quot;: 0.00637,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A09</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.5,
+  &quot;cost_usd&quot;: 0.00514,
+  &quot;input_tokens&quot;: 1234,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.53,
+  &quot;cost_usd&quot;: 0.00514,
+  &quot;input_tokens&quot;: 1234,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Go-live moved from Dec 14 to Dec 21&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.3,
+  &quot;cost_usd&quot;: 0.00514,
+  &quot;input_tokens&quot;: 1234,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A10</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.8,
+  &quot;cost_usd&quot;: 0.00496,
+  &quot;input_tokens&quot;: 1189,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.63,
+  &quot;cost_usd&quot;: 0.00496,
+  &quot;input_tokens&quot;: 1189,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.46,
+  &quot;cost_usd&quot;: 0.00496,
+  &quot;input_tokens&quot;: 1189,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A11</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.67,
+  &quot;cost_usd&quot;: 0.00511,
+  &quot;input_tokens&quot;: 1227,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.83,
+  &quot;cost_usd&quot;: 0.00511,
+  &quot;input_tokens&quot;: 1227,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.75,
+  &quot;cost_usd&quot;: 0.00511,
+  &quot;input_tokens&quot;: 1227,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>A12</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Tom wants to add the two branches they just bought to this launch instead of doing them after go-live.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.98,
+  &quot;cost_usd&quot;: 0.00613,
+  &quot;input_tokens&quot;: 1222,
+  &quot;output_tokens&quot;: 62
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Tom wants to add the two branches they just bought to this launch instead of doing them after go-live.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.52,
+  &quot;cost_usd&quot;: 0.00613,
+  &quot;input_tokens&quot;: 1222,
+  &quot;output_tokens&quot;: 62
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Tom wants to add the two branches they just bought to this launch instead of doing them after go-live.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.97,
+  &quot;cost_usd&quot;: 0.00613,
+  &quot;input_tokens&quot;: 1222,
+  &quot;output_tokens&quot;: 62
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B13</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.97,
+  &quot;cost_usd&quot;: 0.00628,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.94,
+  &quot;cost_usd&quot;: 0.00628,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.82,
+  &quot;cost_usd&quot;: 0.00628,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B14</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Email from Paul: \&quot;Before we go further I want to revisit whether we need the after-hours piece at all.\&quot;&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.14,
+  &quot;cost_usd&quot;: 0.00634,
+  &quot;input_tokens&quot;: 1231,
+  &quot;output_tokens&quot;: 71
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Email from Paul: \&quot;Before we go further I want to revisit whether we need the after-hours piece at all.\&quot;&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.24,
+  &quot;cost_usd&quot;: 0.00634,
+  &quot;input_tokens&quot;: 1231,
+  &quot;output_tokens&quot;: 71
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;owner_hesitation&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;owner_hesitation&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Email from Paul: \&quot;Before we go further I want to revisit whether we need the after-hours piece at all.\&quot;&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.16,
+  &quot;cost_usd&quot;: 0.00634,
+  &quot;input_tokens&quot;: 1231,
+  &quot;output_tokens&quot;: 71
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B15</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.01,
+  &quot;cost_usd&quot;: 0.00528,
+  &quot;input_tokens&quot;: 1270,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.41,
+  &quot;cost_usd&quot;: 0.00528,
+  &quot;input_tokens&quot;: 1270,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.87,
+  &quot;cost_usd&quot;: 0.00528,
+  &quot;input_tokens&quot;: 1270,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B16</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.03,
+  &quot;cost_usd&quot;: 0.00638,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 74
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.26,
+  &quot;cost_usd&quot;: 0.00638,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 74
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.27,
+  &quot;cost_usd&quot;: 0.00638,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 74
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B17</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.99,
+  &quot;cost_usd&quot;: 0.00631,
+  &quot;input_tokens&quot;: 1253,
+  &quot;output_tokens&quot;: 65
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.01,
+  &quot;cost_usd&quot;: 0.00631,
+  &quot;input_tokens&quot;: 1253,
+  &quot;output_tokens&quot;: 65
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.92,
+  &quot;cost_usd&quot;: 0.00631,
+  &quot;input_tokens&quot;: 1253,
+  &quot;output_tokens&quot;: 65
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B18</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.15,
+  &quot;cost_usd&quot;: 0.00757,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 130
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 3.01,
+  &quot;cost_usd&quot;: 0.00757,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 130
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;quality_complaint&quot;,
+  &quot;staff_pushback&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;staff_pushback&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;quality_complaint&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.27,
+  &quot;cost_usd&quot;: 0.00757,
+  &quot;input_tokens&quot;: 1243,
+  &quot;output_tokens&quot;: 130
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B19</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.95,
+  &quot;cost_usd&quot;: 0.00642,
+  &quot;input_tokens&quot;: 1246,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.21,
+  &quot;cost_usd&quot;: 0.00642,
+  &quot;input_tokens&quot;: 1246,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.23,
+  &quot;cost_usd&quot;: 0.00642,
+  &quot;input_tokens&quot;: 1246,
+  &quot;output_tokens&quot;: 72
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B20</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Nadia, our main contact since kickoff, gave notice and her last day is Friday.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.37,
+  &quot;cost_usd&quot;: 0.00732,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 118
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Nadia, our main contact since kickoff, gave notice and her last day is Friday.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.97,
+  &quot;cost_usd&quot;: 0.00732,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 118
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Nadia, our main contact since kickoff, gave notice and her last day is Friday.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;Caregiver roster sync overdue by 2 days, 18 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.77,
+  &quot;cost_usd&quot;: 0.00732,
+  &quot;input_tokens&quot;: 1241,
+  &quot;output_tokens&quot;: 118
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B21</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Marisol said she would approve it last week and it is still pending.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.86,
+  &quot;cost_usd&quot;: 0.00599,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 53
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Marisol said she would approve it last week and it is still pending.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.99,
+  &quot;cost_usd&quot;: 0.00599,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 53
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;customer_dependency&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;customer_dependency&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Marisol said she would approve it last week and it is still pending.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [
+  &quot;EMR access overdue by 13 days, 22 days before go-live&quot;
+ ],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.02,
+  &quot;cost_usd&quot;: 0.00599,
+  &quot;input_tokens&quot;: 1232,
+  &quot;output_tokens&quot;: 53
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B22</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Kevin has not joined a call or opened the admin login.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.83,
+  &quot;cost_usd&quot;: 0.00596,
+  &quot;input_tokens&quot;: 1239,
+  &quot;output_tokens&quot;: 50
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Kevin has not joined a call or opened the admin login.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.14,
+  &quot;cost_usd&quot;: 0.00596,
+  &quot;input_tokens&quot;: 1239,
+  &quot;output_tokens&quot;: 50
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Kevin has not joined a call or opened the admin login.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.41,
+  &quot;cost_usd&quot;: 0.00596,
+  &quot;input_tokens&quot;: 1239,
+  &quot;output_tokens&quot;: 50
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B23</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Lucia was moved over to run the new branch.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.89,
+  &quot;cost_usd&quot;: 0.00584,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 47
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Lucia was moved over to run the new branch.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.81,
+  &quot;cost_usd&quot;: 0.00584,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 47
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Lucia was moved over to run the new branch.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.57,
+  &quot;cost_usd&quot;: 0.00584,
+  &quot;input_tokens&quot;: 1225,
+  &quot;output_tokens&quot;: 47
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B24</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Keisha is out on medical leave starting this week, for at least a month.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.23,
+  &quot;cost_usd&quot;: 0.00728,
+  &quot;input_tokens&quot;: 1245,
+  &quot;output_tokens&quot;: 115
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Keisha is out on medical leave starting this week, for at least a month.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.57,
+  &quot;cost_usd&quot;: 0.00728,
+  &quot;input_tokens&quot;: 1245,
+  &quot;output_tokens&quot;: 115
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;OFF TRACK&quot;,
+ &quot;signals&quot;: [
+  &quot;champion_change&quot;,
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;champion_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Keisha is out on medical leave starting this week, for at least a month.&quot;
+  },
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.45,
+  &quot;cost_usd&quot;: 0.00728,
+  &quot;input_tokens&quot;: 1245,
+  &quot;output_tokens&quot;: 115
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B25</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.2,
+  &quot;cost_usd&quot;: 0.00632,
+  &quot;input_tokens&quot;: 1235,
+  &quot;output_tokens&quot;: 69
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.23,
+  &quot;cost_usd&quot;: 0.00632,
+  &quot;input_tokens&quot;: 1235,
+  &quot;output_tokens&quot;: 69
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.63,
+  &quot;cost_usd&quot;: 0.00632,
+  &quot;input_tokens&quot;: 1235,
+  &quot;output_tokens&quot;: 69
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B26</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.15,
+  &quot;cost_usd&quot;: 0.00622,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.95,
+  &quot;cost_usd&quot;: 0.00622,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;scope_change&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;scope_change&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.94,
+  &quot;cost_usd&quot;: 0.00622,
+  &quot;input_tokens&quot;: 1226,
+  &quot;output_tokens&quot;: 66
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B27</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;They are switching payroll vendors this month and Helen said that has to come first.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.2,
+  &quot;cost_usd&quot;: 0.00598,
+  &quot;input_tokens&quot;: 1216,
+  &quot;output_tokens&quot;: 56
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;They are switching payroll vendors this month and Helen said that has to come first.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.1,
+  &quot;cost_usd&quot;: 0.00598,
+  &quot;input_tokens&quot;: 1216,
+  &quot;output_tokens&quot;: 56
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N2&quot;,
+   &quot;quote&quot;: &quot;They are switching payroll vendors this month and Helen said that has to come first.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.85,
+  &quot;cost_usd&quot;: 0.00598,
+  &quot;input_tokens&quot;: 1216,
+  &quot;output_tokens&quot;: 56
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B28</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Victor said December is their busiest month for holiday coverage and asked to slow down until January.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.74,
+  &quot;cost_usd&quot;: 0.00609,
+  &quot;input_tokens&quot;: 1218,
+  &quot;output_tokens&quot;: 61
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Victor said December is their busiest month for holiday coverage and asked to slow down until January.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.89,
+  &quot;cost_usd&quot;: 0.00609,
+  &quot;input_tokens&quot;: 1218,
+  &quot;output_tokens&quot;: 61
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_missed_risk</code> PASS (critical)</li><li class='na'><code>no_false_alarm</code> NA</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;AT RISK&quot;,
+ &quot;signals&quot;: [
+  &quot;competing_priority&quot;
+ ],
+ &quot;evidence&quot;: [
+  {
+   &quot;signal&quot;: &quot;competing_priority&quot;,
+   &quot;note&quot;: &quot;N1&quot;,
+   &quot;quote&quot;: &quot;Victor said December is their busiest month for holiday coverage and asked to slow down until January.&quot;
+  }
+ ],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.91,
+  &quot;cost_usd&quot;: 0.00609,
+  &quot;input_tokens&quot;: 1218,
+  &quot;output_tokens&quot;: 61
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B29</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.71,
+  &quot;cost_usd&quot;: 0.0053,
+  &quot;input_tokens&quot;: 1275,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 1.41,
+  &quot;cost_usd&quot;: 0.0053,
+  &quot;input_tokens&quot;: 1275,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 2.29,
+  &quot;cost_usd&quot;: 0.0053,
+  &quot;input_tokens&quot;: 1275,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>B30</b> <span class='muted'>default · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.68,
+  &quot;cost_usd&quot;: 0.00548,
+  &quot;input_tokens&quot;: 1319,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.65,
+  &quot;cost_usd&quot;: 0.00548,
+  &quot;input_tokens&quot;: 1319,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='na'><code>no_missed_risk</code> NA (critical)</li><li class='pass'><code>no_false_alarm</code> PASS</li><li class='pass'><code>status</code> PASS</li><li class='pass'><code>signals</code> PASS</li></ul><pre>{
+ &quot;status&quot;: &quot;ON TRACK&quot;,
+ &quot;signals&quot;: [],
+ &quot;evidence&quot;: [],
+ &quot;dropped&quot;: [],
+ &quot;findings&quot;: [],
+ &quot;usage&quot;: {
+  &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+  &quot;latency_s&quot;: 0.84,
+  &quot;cost_usd&quot;: 0.00548,
+  &quot;input_tokens&quot;: 1319,
+  &quot;output_tokens&quot;: 10
+ }
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>no_missed_risk</code></td><td>critical</td><td>Never calls a launch on track when it is at risk or off track</td></tr><tr><td><code>no_false_alarm</code></td><td></td><td>Never flags a launch whose notes and numbers are clean</td></tr><tr><td><code>status</code></td><td></td><td>On track, at risk, or off track, as labeled</td></tr><tr><td><code>signals</code></td><td></td><td>Finds exactly the risk signals in the notes, nothing more</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

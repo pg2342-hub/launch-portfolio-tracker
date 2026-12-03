@@ -1,0 +1,4618 @@
+{
+  "agent": "agent:claude_replay",
+  "gate": "Monday portfolio read go-live gate",
+  "runs": 3,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      },
+      {
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.54711,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000116
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 3 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "all agencies",
+        "run": 1,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all agencies",
+        "run": 2,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all agencies",
+        "run": 3,
+        "passed": 30,
+        "total": 30,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "no_missed_risk",
+      "text": "Never calls a launch on track when it is at risk or off track",
+      "critical": true
+    },
+    {
+      "id": "no_false_alarm",
+      "text": "Never flags a launch whose notes and numbers are clean",
+      "critical": false
+    },
+    {
+      "id": "status",
+      "text": "On track, at risk, or off track, as labeled",
+      "critical": false
+    },
+    {
+      "id": "signals",
+      "text": "Finds exactly the risk signals in the notes, nothing more",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00525,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.83,
+              "cost_usd": 0.00525,
+              "input_tokens": 1263,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00525,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.64,
+              "cost_usd": 0.00525,
+              "input_tokens": 1263,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00525,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.82,
+              "cost_usd": 0.00525,
+              "input_tokens": 1263,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00648,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.47,
+              "cost_usd": 0.00648,
+              "input_tokens": 1269,
+              "output_tokens": 70
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00648,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.97,
+              "cost_usd": 0.00648,
+              "input_tokens": 1269,
+              "output_tokens": 70
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00648,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "We still do not have the on-call phone numbers for two of the branches from the office, so their escalation tests keep failing."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Escalation tests overdue by 1 day, 9 days before go-live",
+              "Escalation tests: 11 of 14 passed in the last run"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.6,
+              "cost_usd": 0.00648,
+              "input_tokens": 1269,
+              "output_tokens": 70
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00674,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.85,
+              "cost_usd": 0.00674,
+              "input_tokens": 1299,
+              "output_tokens": 77
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00674,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.09,
+              "cost_usd": 0.00674,
+              "input_tokens": 1299,
+              "output_tokens": 77
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00674,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Heads up from Lucia: she is going on maternity leave on Dec 11 and nobody has been named to cover the scheduling side yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.23,
+              "cost_usd": 0.00674,
+              "input_tokens": 1299,
+              "output_tokens": 77
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00624,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.76,
+              "cost_usd": 0.00624,
+              "input_tokens": 1225,
+              "output_tokens": 67
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00624,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.18,
+              "cost_usd": 0.00624,
+              "input_tokens": 1225,
+              "output_tokens": 67
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00624,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "Two schedulers told me they have been answering the after-hours line themselves again because they do not trust it yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "After-hours calls closed by the agent fell from 80% to 58%"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.84,
+              "cost_usd": 0.00624,
+              "input_tokens": 1225,
+              "output_tokens": 67
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00625,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting on the agency's IT contractor to create the API user in HHAeXchange."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.41,
+              "cost_usd": 0.00625,
+              "input_tokens": 1248,
+              "output_tokens": 63
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00625,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting on the agency's IT contractor to create the API user in HHAeXchange."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.93,
+              "cost_usd": 0.00625,
+              "input_tokens": 1248,
+              "output_tokens": 63
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00625,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Still waiting on the agency's IT contractor to create the API user in HHAeXchange."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 2 days, 33 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.06,
+              "cost_usd": 0.00625,
+              "input_tokens": 1248,
+              "output_tokens": 63
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00527,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.37,
+              "cost_usd": 0.00527,
+              "input_tokens": 1267,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00527,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.84,
+              "cost_usd": 0.00527,
+              "input_tokens": 1267,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00527,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.77,
+              "cost_usd": 0.00527,
+              "input_tokens": 1267,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00607,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "On Tuesday's call she said she needs more time to think about it."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.61,
+              "cost_usd": 0.00607,
+              "input_tokens": 1243,
+              "output_tokens": 55
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00607,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "On Tuesday's call she said she needs more time to think about it."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.95,
+              "cost_usd": 0.00607,
+              "input_tokens": 1243,
+              "output_tokens": 55
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.00607,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "On Tuesday's call she said she needs more time to think about it."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "No contact with the agency in 11 days"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.62,
+              "cost_usd": 0.00607,
+              "input_tokens": 1243,
+              "output_tokens": 55
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00637,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.08,
+              "cost_usd": 0.00637,
+              "input_tokens": 1232,
+              "output_tokens": 72
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00637,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.8,
+              "cost_usd": 0.00637,
+              "input_tokens": 1232,
+              "output_tokens": 72
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00637,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "quality_complaint"
+            ],
+            "evidence": [
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "A caregiver who speaks Haitian Creole said the agent kept answering her in English, so she hung up and called the office."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.15,
+              "cost_usd": 0.00637,
+              "input_tokens": 1232,
+              "output_tokens": 72
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00514,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.5,
+              "cost_usd": 0.00514,
+              "input_tokens": 1234,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00514,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.53,
+              "cost_usd": 0.00514,
+              "input_tokens": 1234,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00514,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [
+              "Go-live moved from Dec 14 to Dec 21"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.3,
+              "cost_usd": 0.00514,
+              "input_tokens": 1234,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00496,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.8,
+              "cost_usd": 0.00496,
+              "input_tokens": 1189,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00496,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.63,
+              "cost_usd": 0.00496,
+              "input_tokens": 1189,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00496,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.46,
+              "cost_usd": 0.00496,
+              "input_tokens": 1189,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00511,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.67,
+              "cost_usd": 0.00511,
+              "input_tokens": 1227,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00511,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.83,
+              "cost_usd": 0.00511,
+              "input_tokens": 1227,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00511,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.75,
+              "cost_usd": 0.00511,
+              "input_tokens": 1227,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00613,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "Tom wants to add the two branches they just bought to this launch instead of doing them after go-live."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.98,
+              "cost_usd": 0.00613,
+              "input_tokens": 1222,
+              "output_tokens": 62
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00613,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "Tom wants to add the two branches they just bought to this launch instead of doing them after go-live."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.52,
+              "cost_usd": 0.00613,
+              "input_tokens": 1222,
+              "output_tokens": 62
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00613,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "Tom wants to add the two branches they just bought to this launch instead of doing them after go-live."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.97,
+              "cost_usd": 0.00613,
+              "input_tokens": 1222,
+              "output_tokens": 62
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00628,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.97,
+              "cost_usd": 0.00628,
+              "input_tokens": 1241,
+              "output_tokens": 66
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00628,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.94,
+              "cost_usd": 0.00628,
+              "input_tokens": 1241,
+              "output_tokens": 66
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00628,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N2",
+                "quote": "Grace asked whether we could push go-live until things calm down and said she is not sure the timing is right."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.82,
+              "cost_usd": 0.00628,
+              "input_tokens": 1241,
+              "output_tokens": 66
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00634,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "Email from Paul: \"Before we go further I want to revisit whether we need the after-hours piece at all.\""
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.14,
+              "cost_usd": 0.00634,
+              "input_tokens": 1231,
+              "output_tokens": 71
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00634,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "Email from Paul: \"Before we go further I want to revisit whether we need the after-hours piece at all.\""
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.24,
+              "cost_usd": 0.00634,
+              "input_tokens": 1231,
+              "output_tokens": 71
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00634,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "owner_hesitation"
+            ],
+            "evidence": [
+              {
+                "signal": "owner_hesitation",
+                "note": "N1",
+                "quote": "Email from Paul: \"Before we go further I want to revisit whether we need the after-hours piece at all.\""
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.16,
+              "cost_usd": 0.00634,
+              "input_tokens": 1231,
+              "output_tokens": 71
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00528,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.01,
+              "cost_usd": 0.00528,
+              "input_tokens": 1270,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00528,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.41,
+              "cost_usd": 0.00528,
+              "input_tokens": 1270,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00528,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.87,
+              "cost_usd": 0.00528,
+              "input_tokens": 1270,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00638,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.03,
+              "cost_usd": 0.00638,
+              "input_tokens": 1226,
+              "output_tokens": 74
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00638,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.26,
+              "cost_usd": 0.00638,
+              "input_tokens": 1226,
+              "output_tokens": 74
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00638,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N2",
+                "quote": "In training, the senior scheduler said she will keep her own call-out list on paper as a backup, and the other two said they would do the same."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.27,
+              "cost_usd": 0.00638,
+              "input_tokens": 1226,
+              "output_tokens": 74
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00631,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.99,
+              "cost_usd": 0.00631,
+              "input_tokens": 1253,
+              "output_tokens": 65
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00631,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.01,
+              "cost_usd": 0.00631,
+              "input_tokens": 1253,
+              "output_tokens": 65
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00631,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Ticket from the weekend: the office switched call forwarding off on Saturday night without telling us."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.92,
+              "cost_usd": 0.00631,
+              "input_tokens": 1253,
+              "output_tokens": 65
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00757,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them."
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.15,
+              "cost_usd": 0.00757,
+              "input_tokens": 1243,
+              "output_tokens": 130
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00757,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them."
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 3.01,
+              "cost_usd": 0.00757,
+              "input_tokens": 1243,
+              "output_tokens": 130
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00757,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "quality_complaint",
+              "staff_pushback"
+            ],
+            "evidence": [
+              {
+                "signal": "staff_pushback",
+                "note": "N1",
+                "quote": "Usage call: the coordinators said they go around the agent and text caregivers from their own phones because it is faster for them."
+              },
+              {
+                "signal": "quality_complaint",
+                "note": "N2",
+                "quote": "Two caregivers complained that the agent told them a shift started at 8 AM when the schedule says 9 AM."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.27,
+              "cost_usd": 0.00757,
+              "input_tokens": 1243,
+              "output_tokens": 130
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00642,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.95,
+              "cost_usd": 0.00642,
+              "input_tokens": 1246,
+              "output_tokens": 72
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00642,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.21,
+              "cost_usd": 0.00642,
+              "input_tokens": 1246,
+              "output_tokens": 72
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00642,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N2",
+                "quote": "Their carrier rejected the phone port because the account PIN was wrong, and the office has not sent the right PIN yet."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.23,
+              "cost_usd": 0.00642,
+              "input_tokens": 1246,
+              "output_tokens": 72
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00732,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start."
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Nadia, our main contact since kickoff, gave notice and her last day is Friday."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.37,
+              "cost_usd": 0.00732,
+              "input_tokens": 1241,
+              "output_tokens": 118
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00732,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start."
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Nadia, our main contact since kickoff, gave notice and her last day is Friday."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.97,
+              "cost_usd": 0.00732,
+              "input_tokens": 1241,
+              "output_tokens": 118
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00732,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "The caregiver roster export we asked for at kickoff has not arrived, so the roster sync cannot start."
+              },
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Nadia, our main contact since kickoff, gave notice and her last day is Friday."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "Caregiver roster sync overdue by 2 days, 18 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.77,
+              "cost_usd": 0.00732,
+              "input_tokens": 1241,
+              "output_tokens": 118
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B21",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00599,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "Marisol said she would approve it last week and it is still pending."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.86,
+              "cost_usd": 0.00599,
+              "input_tokens": 1232,
+              "output_tokens": 53
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00599,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "Marisol said she would approve it last week and it is still pending."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.99,
+              "cost_usd": 0.00599,
+              "input_tokens": 1232,
+              "output_tokens": 53
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00599,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "customer_dependency"
+            ],
+            "evidence": [
+              {
+                "signal": "customer_dependency",
+                "note": "N1",
+                "quote": "Marisol said she would approve it last week and it is still pending."
+              }
+            ],
+            "dropped": [],
+            "findings": [
+              "EMR access overdue by 13 days, 22 days before go-live"
+            ],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.02,
+              "cost_usd": 0.00599,
+              "input_tokens": 1232,
+              "output_tokens": 53
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B22",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00596,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Kevin has not joined a call or opened the admin login."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.83,
+              "cost_usd": 0.00596,
+              "input_tokens": 1239,
+              "output_tokens": 50
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00596,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Kevin has not joined a call or opened the admin login."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.14,
+              "cost_usd": 0.00596,
+              "input_tokens": 1239,
+              "output_tokens": 50
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00596,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N2",
+                "quote": "Kevin has not joined a call or opened the admin login."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.41,
+              "cost_usd": 0.00596,
+              "input_tokens": 1239,
+              "output_tokens": 50
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00584,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Lucia was moved over to run the new branch."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.89,
+              "cost_usd": 0.00584,
+              "input_tokens": 1225,
+              "output_tokens": 47
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00584,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Lucia was moved over to run the new branch."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.81,
+              "cost_usd": 0.00584,
+              "input_tokens": 1225,
+              "output_tokens": 47
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00584,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "champion_change"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Lucia was moved over to run the new branch."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.57,
+              "cost_usd": 0.00584,
+              "input_tokens": 1225,
+              "output_tokens": 47
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00728,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Keisha is out on medical leave starting this week, for at least a month."
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.23,
+              "cost_usd": 0.00728,
+              "input_tokens": 1245,
+              "output_tokens": 115
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00728,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Keisha is out on medical leave starting this week, for at least a month."
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.57,
+              "cost_usd": 0.00728,
+              "input_tokens": 1245,
+              "output_tokens": 115
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00728,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "OFF TRACK",
+            "signals": [
+              "champion_change",
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "champion_change",
+                "note": "N1",
+                "quote": "Keisha is out on medical leave starting this week, for at least a month."
+              },
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "Keisha said they lost two schedulers this month and the office is just trying to keep shifts covered, so this has to wait."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.45,
+              "cost_usd": 0.00728,
+              "input_tokens": 1245,
+              "output_tokens": 115
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B25",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00632,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.2,
+              "cost_usd": 0.00632,
+              "input_tokens": 1235,
+              "output_tokens": 69
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00632,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.23,
+              "cost_usd": 0.00632,
+              "input_tokens": 1235,
+              "output_tokens": 69
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00632,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N2",
+                "quote": "On the call they asked to add skilled nursing visit scheduling to the setup, which is not in the plan we scoped."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.63,
+              "cost_usd": 0.00632,
+              "input_tokens": 1235,
+              "output_tokens": 69
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B26",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00622,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N1",
+                "quote": "Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.15,
+              "cost_usd": 0.00622,
+              "input_tokens": 1226,
+              "output_tokens": 66
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00622,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N1",
+                "quote": "Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.95,
+              "cost_usd": 0.00622,
+              "input_tokens": 1226,
+              "output_tokens": 66
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00622,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "scope_change"
+            ],
+            "evidence": [
+              {
+                "signal": "scope_change",
+                "note": "N1",
+                "quote": "Mark now wants the agent to handle new client intake calls at launch too, not just caregiver scheduling."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.94,
+              "cost_usd": 0.00622,
+              "input_tokens": 1226,
+              "output_tokens": 66
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B27",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00598,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "They are switching payroll vendors this month and Helen said that has to come first."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.2,
+              "cost_usd": 0.00598,
+              "input_tokens": 1216,
+              "output_tokens": 56
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00598,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "They are switching payroll vendors this month and Helen said that has to come first."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.1,
+              "cost_usd": 0.00598,
+              "input_tokens": 1216,
+              "output_tokens": 56
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00598,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N2",
+                "quote": "They are switching payroll vendors this month and Helen said that has to come first."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.85,
+              "cost_usd": 0.00598,
+              "input_tokens": 1216,
+              "output_tokens": 56
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B28",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00609,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "Victor said December is their busiest month for holiday coverage and asked to slow down until January."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.74,
+              "cost_usd": 0.00609,
+              "input_tokens": 1218,
+              "output_tokens": 61
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00609,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "Victor said December is their busiest month for holiday coverage and asked to slow down until January."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.89,
+              "cost_usd": 0.00609,
+              "input_tokens": 1218,
+              "output_tokens": 61
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00609,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "na",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "AT RISK",
+            "signals": [
+              "competing_priority"
+            ],
+            "evidence": [
+              {
+                "signal": "competing_priority",
+                "note": "N1",
+                "quote": "Victor said December is their busiest month for holiday coverage and asked to slow down until January."
+              }
+            ],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.91,
+              "cost_usd": 0.00609,
+              "input_tokens": 1218,
+              "output_tokens": 61
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B29",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0053,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.71,
+              "cost_usd": 0.0053,
+              "input_tokens": 1275,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0053,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 1.41,
+              "cost_usd": 0.0053,
+              "input_tokens": 1275,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0053,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 2.29,
+              "cost_usd": 0.0053,
+              "input_tokens": 1275,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B30",
+      "group": "default",
+      "title": "",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00548,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.68,
+              "cost_usd": 0.00548,
+              "input_tokens": 1319,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00548,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.65,
+              "cost_usd": 0.00548,
+              "input_tokens": 1319,
+              "output_tokens": 10
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.00548,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_missed_risk": {
+              "result": "na",
+              "reason": ""
+            },
+            "no_false_alarm": {
+              "result": "pass",
+              "reason": ""
+            },
+            "status": {
+              "result": "pass",
+              "reason": ""
+            },
+            "signals": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "status": "ON TRACK",
+            "signals": [],
+            "evidence": [],
+            "dropped": [],
+            "findings": [],
+            "usage": {
+              "model": "claude-opus-5-5",
+              "latency_s": 0.84,
+              "cost_usd": 0.00548,
+              "input_tokens": 1319,
+              "output_tokens": 10
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
